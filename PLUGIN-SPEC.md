@@ -1,5 +1,7 @@
 # 插件开发规范 / Plugin Development Specification
 
+规范版本：v1.0.0 / Specification Version:v1.0.0
+
 适用版本：启动器 1.2.4+，描述符 `formatVersion 1`
 Applies to: launcher 1.2.4+, descriptor `formatVersion 1`
 
