@@ -1039,31 +1039,6 @@ controls from showing up on somebody else's plugin page.
 | `maxLength` | number | 仅 `text`，默认 64，上限 200 |
 | `placeholder` | string \| object | 仅 `text`，输入框空着时的灰字 |
 
-完整示例（一个真实够用的插件描述符）：
-
-```json
-{
-  "id": "autoswitch",
-  "name": "AutoSwitch",
-  "version": "1.0.1",
-  "clients": ["blc", "lc"],
-  "entry": "com.example.autoswitch.Agent",
-  "settings": [
-    { "key": "enabled", "type": "switch", "label": { "zh-CN": "自动切换", "en": "Auto switch" },
-      "defaultValue": "true" },
-    { "key": "delay", "type": "number", "label": { "zh-CN": "延迟", "en": "Delay" },
-      "min": 0, "max": 1000, "step": 10, "unit": "ms", "defaultValue": "200",
-      "hint": { "zh-CN": "关掉界面后多久生效", "en": "How long after the screen closes" } },
-    { "key": "mode", "type": "select", "label": { "zh-CN": "模式", "en": "Mode" },
-      "options": [
-        { "value": "fast", "label": { "zh-CN": "快速", "en": "Fast" } },
-        { "value": "safe", "label": { "zh-CN": "安全", "en": "Safe" } }
-      ],
-      "defaultValue": "fast" }
-  ]
-}
-```
-
 **多语言由插件自己带**：插件没法往启动器的语言包加键，所以 `label` / `hint` / `options[].label`
 接受对象形式，渲染时按当前语言取——完全匹配 → 主语言子标签（`zh-CN` ↔ `zh`）→ 语言包默认语言
 → 第一项。只写字符串也可以，那就是所有语言都显示这一句。
@@ -1144,9 +1119,6 @@ assert.deepEqual(read.fields.map((f) => f.key), ['enabled', 'delay']);
 这一章是一次真实开发的复盘，不是 API 参考。每一条都是**已经踩过、能复现**的坑，按
 「现象 → 根因 → 处理」写，末尾注明它属于哪一节的开发环节。新接手的开发者建议先通读本章再动手：
 它覆盖的正是那些"代码看起来完全正确、跑起来毫无反应"的情形。
-
-> 本章条目来自一个第三方 agent 插件（`autoswitch`）在启动器 1.4.x + 内置 agent 2.6.0 上的
-> 完整开发过程。提到具体文件名的地方，都能在那个仓库的源码与 `docs/` 里找到对照实现。
 
 ### 14.1 描述符、打包与语言包
 
