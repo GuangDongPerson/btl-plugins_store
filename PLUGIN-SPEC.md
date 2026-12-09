@@ -2,6 +2,8 @@
 
 本文件为简体中文全文。英文全文在本文件后半部分，两者内容等价，互不交叉。
 
+This document contains the full text in Simplified Chinese. The full text in English is provided in the latter part of the document; the two versions are equivalent in content and do not overlap.
+
 适用版本：启动器 1.2.4+，描述符 `formatVersion 1`
 
 \---
